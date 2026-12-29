@@ -1,0 +1,15 @@
+{
+  "run_file": "results\\baseline_dev.jsonl",
+  "labels_file": "data\\review\\judge_labels.jsonl",
+  "correctness": {
+    "n": 0,
+    "agreement": null,
+    "cohens_kappa": null
+  },
+  "supportedness": {
+    "n": 0,
+    "agreement": null,
+    "cohens_kappa": null
+  },
+  "disagreements": []
+}

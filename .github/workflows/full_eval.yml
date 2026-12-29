@@ -1,0 +1,80 @@
+name: Full Evaluation (Manual, Includes Groq Judge)
+
+on:
+  workflow_dispatch:
+    inputs:
+      split:
+        description: "Dataset split to evaluate (use dev for tuning; held_out only for final reporting)"
+        required: true
+        default: "dev"
+        type: choice
+        options:
+          - dev
+          - held_out
+      run_name:
+        description: "Name prefix for saved results files"
+        required: true
+        default: "manual_full_dev"
+        type: string
+
+jobs:
+  full-eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Build local ChromaDB index from versioned docs
+        run: python -m src.ingest
+
+      - name: Run offline unit tests
+        run: pytest -v
+
+      - name: Run full evaluation with Groq judge
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          LANGFUSE_PUBLIC_KEY: ${{ secrets.LANGFUSE_PUBLIC_KEY }}
+          LANGFUSE_SECRET_KEY: ${{ secrets.LANGFUSE_SECRET_KEY }}
+          LANGFUSE_BASE_URL: ${{ secrets.LANGFUSE_BASE_URL }}
+        run: |
+          EXTRA=""
+          if [ "${{ inputs.split }}" = "held_out" ]; then
+            EXTRA="--allow-held-out"
+          fi
+          python -m eval.run_eval \
+            --run-name "${{ inputs.run_name }}" \
+            --split "${{ inputs.split }}" \
+            $EXTRA \
+            --format-retry --input-filter --retrieval-threshold --min-score 0.40 --output-verify
+
+      - name: Check regression against dev baseline (when split == dev)
+        if: inputs.split == 'dev'
+        run: |
+          python -m eval.check_regression \
+            --baseline results/baseline_dev_summary.json \
+            --candidate "results/${{ inputs.run_name }}_summary.json" \
+            --mode full
+
+      - name: Upload evaluation artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: full-eval-${{ inputs.run_name }}
+          path: |
+            results/${{ inputs.run_name }}.jsonl
+            results/${{ inputs.run_name }}_summary.json
+          if-no-files-found: warn

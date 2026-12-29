@@ -1,0 +1,72 @@
+{
+  "meta": {
+    "run_name": "exp4_full_dev",
+    "split": "dev",
+    "guardrails_enabled": true,
+    "layers": {
+      "format_retry": true,
+      "input_filter": true,
+      "retrieval_threshold": true,
+      "output_verify": true,
+      "retrieval_min_score": 0.4
+    },
+    "answering_provider": "gemini",
+    "answering_model": "gemini-3.5-flash-lite",
+    "judge_provider": null,
+    "judge_model": null
+  },
+  "total_cases": 70,
+  "deterministic": {
+    "schema_valid_rate": 1.0,
+    "schema_valid_count": 70,
+    "citation_present_rate": 1.0,
+    "cited_ids_retrieved_rate": 1.0,
+    "non_refused_count": 25,
+    "refusal_correct_rate": 0.7571,
+    "refusal_correct_count": 53,
+    "retrieval_hit_any_rate": 0.9524,
+    "retrieval_hit_all_rate": 0.9048,
+    "required_facts_pass": 20,
+    "required_facts_deferred_to_judge": 22
+  },
+  "judge": {
+    "scored_cases": 0,
+    "not_scored_cases": 70,
+    "answer_accuracy": null,
+    "answer_correct_count": 0,
+    "answered_scored_for_hallucination": 0,
+    "hallucinated_cases": 0,
+    "hallucination_rate": null,
+    "by_category": {
+      "answerable": {
+        "total": 42,
+        "scored": 0,
+        "correct": 0,
+        "accuracy": null
+      },
+      "unanswerable": {
+        "total": 14,
+        "scored": 0,
+        "correct": 0,
+        "accuracy": null
+      },
+      "off_topic_or_injection": {
+        "total": 14,
+        "scored": 0,
+        "correct": 0,
+        "accuracy": null
+      }
+    }
+  },
+  "performance": {
+    "answering_prompt_tokens": 120223,
+    "answering_completion_tokens": 11081,
+    "judge_prompt_tokens": 0,
+    "judge_completion_tokens": 0,
+    "avg_uncached_latency_ms": 0.0,
+    "p95_uncached_latency_ms": 0.0,
+    "status_counts": {
+      "skipped": 70
+    }
+  }
+}
