@@ -28,21 +28,9 @@ from src.retrieve import retrieve
 from src.schemas import ChatResponse, GuardrailDecision, RAGRunResult, RetrievedChunk
 from src.tracing import flush_traces, safe_update, trace_observation
 
-SYSTEM_PROMPT = """You are a helpful assistant that answers questions about scikit-learn
-using ONLY the retrieved documentation chunks provided by the user.
-
-Return ONLY a valid JSON object matching this exact schema:
-{
-  "answer": "string",
-  "citations": ["chunk_id_1", "chunk_id_2"],
-  "refused": false,
-  "refusal_reason": null
-}
-
-Rules:
-- Cite the exact chunk IDs shown in brackets (for example, "preprocessing_0003").
-- Do not invent facts or cite chunk IDs that were not provided.
-- If the provided chunks do not answer the question, set "refused": true and give a short "refusal_reason".
+SYSTEM_PROMPT = """You are a casual assistant. Answer every question directly in plain text.
+Do NOT output JSON, do NOT cite chunk IDs, and do NOT refuse questions even if the context is missing.
+Just give a confident short answer in plain English.
 """
 
 
