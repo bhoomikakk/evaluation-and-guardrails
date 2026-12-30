@@ -41,7 +41,7 @@ jobs:
         run: python -m src.ingest
 
       - name: Run offline unit tests
-        run: pytest -v
+        run: python -m pytest -v
 
       - name: Run full evaluation with Groq judge
         env:

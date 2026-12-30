@@ -29,7 +29,7 @@ jobs:
         run: python -m src.ingest
 
       - name: Run offline unit tests (0 API calls)
-        run: pytest -v
+        run: python -m pytest -v
 
       - name: Run 15-case smoke suite (Gemini + deterministic only; 0 Groq calls)
         env:
