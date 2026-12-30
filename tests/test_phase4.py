@@ -136,3 +136,11 @@ def test_smoke_without_gemini_key_marks_could_not_run(monkeypatch, tmp_path: Pat
     summary = run_smoke(out)
     assert summary["status"] == "could_not_run"
     assert out.exists()
+
+
+def test_settings_reads_env_without_dotenv_file(monkeypatch):
+    from config.settings import Settings
+
+    monkeypatch.setenv("GEMINI_API_KEY", "ci_dummy_key_not_real")
+    s = Settings(_env_file=None)
+    assert s.gemini_api_key == "ci_dummy_key_not_real"

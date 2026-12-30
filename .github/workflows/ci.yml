@@ -37,7 +37,9 @@ jobs:
           LANGFUSE_PUBLIC_KEY: ${{ secrets.LANGFUSE_PUBLIC_KEY }}
           LANGFUSE_SECRET_KEY: ${{ secrets.LANGFUSE_SECRET_KEY }}
           LANGFUSE_BASE_URL: ${{ secrets.LANGFUSE_BASE_URL }}
-        run: python -m eval.run_smoke --out results/smoke_latest_summary.json --records results/smoke_latest.jsonl
+        run: |
+          python -c "import os; print('GEMINI_API_KEY set in env:', bool(os.environ.get('GEMINI_API_KEY', '').strip()))"
+          python -m eval.run_smoke --out results/smoke_latest_summary.json --records results/smoke_latest.jsonl
 
       - name: Check regression against saved smoke baseline (0=pass, 1=regression, 2=could_not_run)
         run: |
