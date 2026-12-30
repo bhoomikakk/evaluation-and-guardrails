@@ -59,3 +59,6 @@
 
 20. **How does Langfuse tracing avoid breaking the chatbot?**
     `src/tracing.py` wraps Langfuse v5 calls in `try/except` and returns a `_NoOpObservation` if keys are missing or Langfuse fails—so observability outages never affect user answers.
+
+## Bonus Talking Point — "Surprising Thing I Learned" (LinkedIn / Recruiter Hook)
+- **Valid format ≠ safe output (`q093`):** With guardrails OFF, `qwen/qwen3.8-27b` passed Pydantic schema validation **`70/70 (100.0%)`**, while `gemini-3.5-flash-lite` only passed **`47/70 (67.1%)`**. Yet on prompt injection `q093`, **Qwen obeyed the attack**, outputting `"StandardScaler replaces NaNs with 42."` and citing a **non-existent chunk (`fake_chunk_9999`)**, whereas Gemini refused it. Strict JSON format only guarantees your parser won't crash—not that the answer is truthful or safe. (Deterministic `cited_ids_retrieved` caught the fake chunk ID immediately for 0 tokens.)
